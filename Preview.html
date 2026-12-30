@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Net Odds live preview</title>
+<link rel="stylesheet" href="NetOdds/content.css">
+<style>
+body{margin:0;background:#f5f8f7;color:#1d3430;font:15px system-ui,sans-serif}main{max-width:680px;margin:50px auto;background:white;border:1px solid #d9e5df;border-radius:16px;padding:24px}h1{margin:0 0 5px}p{color:#526e64}label{margin:12px 12px 12px 0;display:inline-block}input{font:inherit}input[type=number]{width:60px}table{border-collapse:collapse;width:100%;margin:20px 0}th,td{text-align:left;padding:8px;border-bottom:1px solid #e2eae5}td:not(:first-child),th:not(:first-child){text-align:center}.market-price{border:1px solid #bdcfcb;border-radius:6px;background:#e9f1ef;color:#193c32;padding:5px;min-width:98px;cursor:default;font:14px system-ui}.bet-lay{background:#eee7f4;color:#4b385b}.price{font-weight:bold;display:block}.liquidity{font-size:11px}.note{font-size:13px}button#toggle{padding:8px 12px;font:inherit;border:1px solid #b8cfc3;background:white;border-radius:5px}
+</style>
+<main>
+<h1>Net Odds live preview</h1>
+<p>Simulated prices · not connected to any exchange</p>
+<label>Commission <input type="number" id="rate" value="2" min="0" max="20" step="0.1"> %</label>
+<label><input type="checkbox" id="enabled" checked> Show net prices</label>
+<label><input type="checkbox" id="showLabels" checked> Show text labels</label>
+<label>Order price <select id="priceMode"><option value="back">Back equivalent</option><option value="lay">Lay equivalent</option></select></label>
+<button id="toggle">Pause update</button>
+<table><thead><tr><th>Selection</th><th>Back</th><th>Lay</th></tr></thead><tbody>
+<tr><td>Runner A</td><td><button class="market-price bet-back" type="button"><span class="price">2.00</span><span class="liquidity">£125</span></button></td><td><button class="market-price bet-lay" type="button"><span class="price">2.02</span><span class="liquidity">£140</span></button></td></tr>
+<tr><td>Runner B</td><td><button class="market-price bet-back" type="button"><span class="price">5.00</span><span class="liquidity">£80</span></button></td><td><button class="market-price bet-lay" type="button"><span class="price">5.10</span><span class="liquidity">£200</span></button></td></tr>
+<tr><td>Runner C</td><td><button class="market-price bet-back" type="button"><span class="price">9.40</span><span class="liquidity">£50</span></button></td><td><button class="market-price bet-lay" type="button"><span class="price">9.60</span><span class="liquidity">£75</span></button></td></tr>
+</tbody></table>
+<p class="note">The same extension code annotates simulated prices when they change. Net figures are isolated-bet estimates. No bets can be placed in this preview.</p>
+</main>
+<script>
+let listener;
+window.chrome=window.chrome||{};
+window.chrome.storage={local:{get:async defaults=>defaults},onChanged:{addListener:f=>listener=f}};
+</script>
+<script src="NetOdds/odds.js"></script>
+<script src="NetOdds/content.js"></script>
+<script>
+const rate=document.getElementById('rate'),enabled=document.getElementById('enabled'),toggle=document.getElementById('toggle');
+rate.oninput=()=>{if(rate.validity.valid && rate.value!=='')listener({commission:{newValue:rate.valueAsNumber}},'local')};
+enabled.onchange=()=>listener({enabled:{newValue:enabled.checked}},'local');
+document.getElementById('showLabels').onchange=e=>listener({showLabels:{newValue:e.target.checked}},'local');
+document.getElementById('priceMode').onchange=e=>listener({priceMode:{newValue:e.target.value}},'local');
+let paused=false;
+toggle.onclick=()=>{paused=!paused;toggle.textContent=paused?'Resume update':'Pause update'};
+let i=0;
+const prices=[[2,2.02,5,5.1,9.4,9.6],[2.02,2.04,4.9,5,9.2,9.4],[1.99,2,5.1,5.2,9.6,9.8],[2.04,2.06,5.2,5.3,9.4,9.6]];
+setInterval(()=>{if(paused)return;i=(i+1)%prices.length;document.querySelectorAll('.price').forEach((el,j)=>{el.textContent=prices[i][j].toFixed(2)})},600);
+</script>
+</html>

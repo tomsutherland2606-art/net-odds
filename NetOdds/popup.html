@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Net Odds</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<main>
+  <header><span class="mark">N</span><div><h1>Net Odds</h1><p>Exchange commission calculator</p></div></header>
+  <label class="toggle"><span>Show adjusted odds</span><input id="enabled" type="checkbox" checked></label>
+  <label for="commission" class="field">Your commission</label>
+  <div class="rate"><input id="commission" type="number" min="0" max="20" step="0.1" value="2"><span>%</span></div>
+  <div class="presets"><button data-rate="2">2%</button><button data-rate="6">6%</button><button data-rate="9">9%</button></div>
+  <label class="toggle"><span>Show text labels</span><input id="showLabels" type="checkbox" checked></label>
+  <label class="toggle"><span>Show adjusted pink prices</span><input id="showLay" type="checkbox" checked></label>
+  <fieldset class="mode">
+    <legend>Order price calculation</legend>
+    <div class="mode-switch">
+      <label><input type="radio" name="priceMode" value="back" checked><span>Back order</span></label>
+      <label><input type="radio" name="priceMode" value="lay"><span>Lay order</span></label>
+    </div>
+  </fieldset>
+  <section class="example"><p>Example · original odds 3.00</p>
+    <div class="quote back-quote"><span id="back-label">Blue · net back</span><strong id="back">2.96</strong></div>
+    <div class="quote lay-quote"><span id="lay-label">Pink · net back</span><strong id="lay">2.96</strong></div>
+  </section>
+  <p class="mode-note" id="mode-note">Estimated back return if your order matches at the displayed price.</p>
+  <label class="toggle"><span>Show bet slip estimates</span><input id="showBetslip" type="checkbox" checked></label>
+  <label class="toggle"><span>Show net runner profit</span><input id="showRunnerPnl" type="checkbox"></label>
+  <p class="mode-note">Enable runner P&amp;L only if Betfair displays gross figures, not figures already net of commission.</p>
+  <p id="status" role="status" aria-live="polite"></p>
+  <footer>Estimates for an isolated bet. Actual fees depend on net market profit. Original exchange odds are unchanged. Not affiliated with Betfair.</footer>
+</main><script src="odds.js"></script><script src="popup.js"></script>
+</body></html>

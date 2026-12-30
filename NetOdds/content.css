@@ -1,0 +1,42 @@
+/* Original price and liquidity remain untouched. Display-only annotations. */
+[data-netodds-estimate]::after {
+  content: attr(data-netodds-estimate);
+  display: block !important;
+  font: 700 10px/1.25 Arial, sans-serif !important;
+  letter-spacing: -.25px;
+  color: #142a37 !important;
+  background: #f5fff8 !important;
+  border-radius: 3px;
+  margin: 1px auto;
+  padding: 0 2px;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  pointer-events: none !important;
+}
+[data-netodds-cell] {
+  min-height: 43px !important;
+  height: auto !important;
+}
+
+/* Separate read-only bet slip / optional P&L estimates. */
+[data-netodds-slip]::after, [data-netodds-pnl]::after {
+  content: attr(data-netodds-slip);
+  display: block !important;
+  font: 700 10px/1.25 Arial, sans-serif !important;
+  color: #174b36 !important;
+  background: #f5fff8 !important;
+  border-radius: 3px;
+  padding: 1px 2px;
+  margin: 1px auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+  pointer-events: none !important;
+  width: fit-content;
+  max-width: 100%;
+}
+betslip-price-ladder[data-netodds-slip] { display: block; }
+[data-netodds-pnl]::after { content: attr(data-netodds-pnl); }
