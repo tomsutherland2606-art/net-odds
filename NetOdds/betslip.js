@@ -42,6 +42,11 @@
     const net = math.adjust(odds, options.commission, side);
     return net === null ? null : (options.showLabels ? (side === 'lay' ? 'NET LAY ' : 'NET BACK ') : '') + math.formatOdds(net);
   }
+  // Lay gross amount is liability, not winnings. Always label the net win
+  // even in compact mode so the two distinct quantities cannot be confused.
+  function winLabelFor(net, currency, side) {
+    return (side === 'lay' || options.showLabels ? 'NET WIN ' : '') + math.formatMoney(net,currency);
+  }
   function addProfit(next, target, odds, side, stake, gross, averaged = false) {
     if (!target || !gross || !stake || !gross.currency || stake.amount <= 0 || gross.amount < 0) return;
     if (stake.currency && stake.currency !== gross.currency) return;
@@ -56,7 +61,7 @@
       ? gross.amount * (1-options.commission/100)
       : math.netProfit(odds, stake.amount, options.commission, side);
     if (net === null) return;
-    annotate(next,target,ATTR,(options.showLabels ? 'NET WIN ' : '') + math.formatMoney(net,gross.currency));
+    annotate(next,target,ATTR,winLabelFor(net,gross.currency,side));
   }
   function editable(next,row,side) {
     const input = row.querySelector('input.betslip-price-ladder__input');
@@ -143,7 +148,7 @@
           (!stake.currency || stake.currency === gross.currency) &&
           Math.abs(gross.amount - stake.amount * (odds-1)) <= .021) {
         const net = math.netProfit(odds,stake.amount,options.commission,side);
-        if (net !== null) winLabel = (options.showLabels ? 'NET WIN ' : '') + math.formatMoney(net,gross.currency);
+        if (net !== null) winLabel = winLabelFor(net,gross.currency,side);
       }
     }
     const actions = [...panel.querySelectorAll('button.place-bet')];

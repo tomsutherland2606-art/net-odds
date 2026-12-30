@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Net Odds \u2013 Exchange Commission Calculator",
   "short_name": "Net Odds",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Shows estimated commission-adjusted odds alongside displayed Betfair Exchange prices. Local calculations only.",
   "permissions": [
     "storage"

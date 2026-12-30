@@ -1,4 +1,4 @@
-# Net Odds · 1.0.1
+# Net Odds · 1.0.2
 
 Net Odds is an independent, local-only desktop Chrome extension that displays estimated commission-adjusted decimal odds beside the original prices on supported Betfair Exchange market pages. It does not place, amend, cancel or automate bets, and it is not affiliated with Betfair.
 
@@ -19,7 +19,7 @@ Keep the original extension directory to update locally; replace its files with 
 - Original prices and liquidity stay visible beside a highlighted net price.
 - The market order-mode toggle applies across all displayed quotes; a hypothetical resting order may never match.
 - The bet slip and supported inline secondary-market order panels use the actual side of the bet, independent of the market toggle. Inline estimates are displayed in a two-column row beneath the odds and stake fields where the layout permits, with a panel-level fallback for unfamiliar layouts. Inline monetary estimates appear only when the displayed gross profit or liability agrees with the entered stake and odds.
-- Labels can be hidden for a compact view. Adjusted odds use up to two decimals.
+- Labels can be hidden for a compact view. Lay net winnings always retain the NET WIN label, to distinguish them from the original liability. The liability itself is not changed. Adjusted odds use up to two decimals.
 - The preset rates are 2%, 6% and 9%; other rates are configurable. Confirm your personal rate.
 - Optional net runner profit assumes Betfair displays gross figures. It is OFF by default.
 - The cash-out display is deliberately left alone.

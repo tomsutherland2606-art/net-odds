@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 — 2026-12-30
+- Always label lay net winnings as NET WIN in supported editable, matched and inline bet displays, even when optional text labels are disabled.
+- Distinguishes net winnings from the original liability, which remains unchanged.
+- Back labels, commission formulas and market price calculation modes remain unchanged.
+
 ## 1.0.1 — 2026-12-30
 - Added commission-adjusted odds and validated net win estimates to supported inline secondary-market order panels.
 - Positioned both estimates directly below the original odds and stake fields, with a safe fallback for unfamiliar layouts.
