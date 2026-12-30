@@ -7,7 +7,7 @@
   const LAY = '.bet-lay,.lay-button,.bet-button-lay,.lay-price,button.lay,[data-side="lay"],[data-bet-type="lay"],[data-bet-type="LAY"]';
   const SIDE = BACK + ',' + LAY;
   const PRICE = 'td.bet-buttons ours-price-button > button.back > label:first-of-type,td.bet-buttons ours-price-button > button.lay > label:first-of-type,.bet-button-price,.bet-price,.odds-price,.back-price,.lay-price,[data-testid="bet-button-price"],[data-testid="odds-price"],[data-role="odds"],.price';
-  const EXCLUDE = '.betslip,.bet-slip,[data-testid="bet-slip"],[data-testid="betslip"],input,textarea,betslip-editable-bet,betslip-bet';
+  const EXCLUDE = '.mod-inline-betting,.betslip,.bet-slip,[data-testid="bet-slip"],[data-testid="betslip"],input,textarea,betslip-editable-bet,betslip-bet';
   const ATTR = 'data-netodds-estimate';
   const BOXATTR = 'data-netodds-cell';
   let options = math.defaults;

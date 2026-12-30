@@ -3,7 +3,7 @@
 Effective date: 30 December 2026.
 
 ## Local processing
-Net Odds reads visible Exchange odds and, when available and enabled, bet slip stake, profit/liability and runner profit figures to calculate display-only estimates. The extension does not transmit these figures anywhere.
+Net Odds reads visible Exchange odds and, when available and enabled, bet slip and inline order panel stake, profit/liability and runner profit figures to calculate display-only estimates. The extension does not transmit these figures anywhere.
 
 ## Local preferences
 Chrome's local extension storage retains the enabled state, selected commission rate, order mode, display toggles and related preferences. These preferences stay in the browser profile. Removing the extension or clearing its extension data removes its settings, subject to Chrome's own behaviour.

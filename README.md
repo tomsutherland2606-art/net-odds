@@ -1,4 +1,4 @@
-# Net Odds · 1.0 beta
+# Net Odds · 1.0.1
 
 Net Odds is an independent, local-only desktop Chrome extension that displays estimated commission-adjusted decimal odds beside the original prices on supported Betfair Exchange market pages. It does not place, amend, cancel or automate bets, and it is not affiliated with Betfair.
 
@@ -18,7 +18,7 @@ Keep the original extension directory to update locally; replace its files with 
 
 - Original prices and liquidity stay visible beside a highlighted net price.
 - The market order-mode toggle applies across all displayed quotes; a hypothetical resting order may never match.
-- The bet slip uses the actual side of the bet, independent of the market toggle.
+- The bet slip and supported inline secondary-market order panels use the actual side of the bet, independent of the market toggle. Inline estimates are displayed in a two-column row beneath the odds and stake fields where the layout permits, with a panel-level fallback for unfamiliar layouts. Inline monetary estimates appear only when the displayed gross profit or liability agrees with the entered stake and odds.
 - Labels can be hidden for a compact view. Adjusted odds use up to two decimals.
 - The preset rates are 2%, 6% and 9%; other rates are configurable. Confirm your personal rate.
 - Optional net runner profit assumes Betfair displays gross figures. It is OFF by default.
@@ -38,7 +38,7 @@ These are isolated-bet estimates, not exchange prices or guarantees. Actual comm
 
 See [PRIVACY.md](PRIVACY.md). No account credentials, APIs, analytics, remote code or network requests are used by the extension. Preferences are saved locally in Chrome.
 
-Tested by the developer on individual Betfair market screens; matched lay orders, average-odds view and additional layouts require broader validation. This is a development beta, provided as-is without guarantees. If the extension changes or obscures any original figure, turn it off.
+Tested on individual Betfair market screens, including inline back-order display. Matched lay orders and additional layouts require broader live validation. This release is provided as-is without guarantees. If the extension changes or obscures any original figure, turn it off.
 
 Betfair's terms and applicable distribution rules must be observed. Public distribution is not confirmation of permission from Betfair or Google. Users must comply with their applicable age and gambling laws.
 

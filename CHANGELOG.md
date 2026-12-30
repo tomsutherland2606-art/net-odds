@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 — 2026-12-30
+- Added commission-adjusted odds and validated net win estimates to supported inline secondary-market order panels.
+- Positioned both estimates directly below the original odds and stake fields, with a safe fallback for unfamiliar layouts.
+- Respects the existing commission settings, actual back/lay order side, bet slip and text-label toggles.
+- Original prices, stakes, liability and action controls remain unchanged.
+- First non-beta release; consolidates the inline-panel development iterations.
+
 ## 1.0.0 beta — 2026-12-30
 - Release candidate based on version 0.8.
 - Corrected quick-select commission rates to 2%, 6% and 9% as shown in the current Betfair rewards screen; custom rates retained.

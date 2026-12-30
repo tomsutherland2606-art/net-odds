@@ -40,3 +40,47 @@
 }
 betslip-price-ladder[data-netodds-slip] { display: block; }
 [data-netodds-pnl]::after { content: attr(data-netodds-pnl); }
+
+
+/* Read-only inline estimates between the odds/stake fields and action buttons. */
+[data-netodds-inline-host] {
+  height: auto !important;
+  flex-wrap: wrap !important;
+}
+[data-netodds-inline-row] {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  column-gap: 4px;
+  clear: both;
+  grid-column: 1 / -1;
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  margin: 2px 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+  text-align: center;
+}
+[data-netodds-inline-row] > span,
+[data-netodds-inline]::after {
+  font: 700 10px/1.3 Arial, sans-serif !important;
+  color: #174b36 !important;
+  background: #f5fff8 !important;
+  border-radius: 3px;
+  padding: 1px 3px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  pointer-events: none !important;
+}
+[data-netodds-inline-row] > span:empty { visibility: hidden; }
+[data-netodds-inline]::after {
+  content: attr(data-netodds-inline);
+  display: block !important;
+  text-align: center;
+  margin: 2px auto;
+}
