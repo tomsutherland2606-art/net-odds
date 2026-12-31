@@ -2,6 +2,8 @@
 (() => {
   "use strict";
   const math = globalThis.NetOddsMath;
+  const ew = globalThis.NetOddsEW;
+  const EW_PNL = "data-netodds-ew-pnl";
   const ROW = 'betslip-editable-bet,betslip-bet';
   const ATTR = 'data-netodds-slip';
   const PNL = 'data-netodds-pnl';
@@ -38,9 +40,9 @@
     if (evidence.size === 1) return [...evidence][0];
     return null;
   }
-  function labelFor(odds, side) {
+  function labelFor(odds, side, eachWay=false) {
     const net = math.adjust(odds, options.commission, side);
-    return net === null ? null : (options.showLabels ? (side === 'lay' ? 'NET LAY ' : 'NET BACK ') : '') + math.formatOdds(net);
+    return net === null ? null : (options.showLabels ? (side === 'lay' ? 'NET LAY ' : eachWay ? 'NET WIN ODDS ' : 'NET BACK ') : '') + math.formatOdds(net);
   }
   // Lay gross amount is liability, not winnings. Always label the net win
   // even in compact mode so the two distinct quantities cannot be confused.
@@ -63,13 +65,59 @@
     if (net === null) return;
     annotate(next,target,ATTR,winLabelFor(net,gross.currency,side));
   }
-  function editable(next,row,side) {
+  function marketEW() {
+    // The inspected EW grid and slip have explicit rendered "EW Terms:" /
+    // "EW Market" labels. Use visible text only and never infer from URL IDs.
+    if(!location.pathname.includes('/horse-racing/'))return {isEW:false,terms:null};
+    const text=document.body?.innerText||"";
+    const isEW=/\bEW\s+(?:Terms\s*:|Market\b)/i.test(text);
+    return {isEW,terms:isEW?ew.parseTerms(text):null};
+  }
+  function ewSummary(net,currency,prefix) {
+    if(!net)return null;
+    // Betfair already displays the gross unplaced loss; only add U if it is a positive return (e.g. lay).
+    return prefix+' W '+math.formatMoney(net.win,currency)+' · P '+math.formatMoney(net.place,currency)+(net.unplaced>0?' · U '+math.formatMoney(net.unplaced,currency):'');
+  }
+  function stakeInput(row,input) {
+    const candidates=[...row.querySelectorAll('input')].filter(el=>el!==input&&['text','number','tel'].includes(el.type)&&!el.classList.contains('ng-invalid')&&math.readMoney(el.value,false));
+    return candidates.length===1?math.readMoney(candidates[0].value,false):null;
+  }
+  function ewEditable(next,row,odds,side,stake,terms) {
+    if(!stake||stake.amount<=0||!terms)return;
+    // The three settlement values are siblings of the editable bet in the
+    // enclosing potential-bet section, not the standard liability element.
+    const keys={"if win":"win","if placed":"place","if unplaced":"unplaced"};
+    let nodes=null;
+    for(let p=row.parentElement;p&&p!==document.body;p=p.parentElement){
+      const pnl=[...p.querySelectorAll('betslip-pnl .pnl__row')];
+      if(pnl.length===3&&p.querySelectorAll('betslip-editable-bet').length===1){nodes=pnl;break;}
+      if(p.querySelectorAll('betslip-editable-bet').length>1)break;
+      if(p.matches('betslip-potential-bet,betslip-unmatched-bet'))break;
+    }
+    if(!nodes)return;
+    const expected=ew.gross(odds,stake.amount,terms.fraction,side);
+    if(!expected)return;
+    const observed={},targets={};
+    let currency=null;
+    for(const r of nodes){
+      const key=keys[(r.querySelector('[ng-bind="pnl.label"]')?.textContent||"").trim().toLowerCase()];
+      const n=r.querySelector('.pnl__value'),v=math.readMoney(n?.textContent||"");
+      if(!key||targets[key]||!v||Math.abs(v.amount-expected[key])>.021||
+          (currency&&v.currency!==currency)||(stake.currency&&stake.currency!==v.currency))return;
+      currency=v.currency;observed[key]=v.amount;targets[key]=n;
+    }
+    const net=ew.net(observed,options.commission);
+    if(!net)return;
+    for(const k of ['win','place','unplaced'])annotate(next,targets[k],ATTR,'NET '+math.formatMoney(net[k],currency));
+  }
+  function editable(next,row,side,context) {
     const input = row.querySelector('input.betslip-price-ladder__input');
     if (!input || input.closest('.ng-invalid') === input) return;
     const odds = math.readPrice(input.value);
     if (odds === null) return;
     const host = input.closest('betslip-price-ladder') || input.closest('.betslip-price-ladder');
-    annotate(next,host,ATTR,labelFor(odds,side));
+    annotate(next,host,ATTR,labelFor(odds,side,context.isEW));
+    if(context.isEW){ewEditable(next,row,odds,side,stakeInput(row,input),context.terms);return;}
     const amountNode = row.querySelector('[ng-bind="$ctrl.liabilityValue"]');
     const gross = math.readMoney(amountNode?.textContent || '');
     // The inspected editable bet includes an odds field and a separate
@@ -169,10 +217,24 @@
     }
     return false;
   }
-  function matched(next,row,side,averaged) {
+  function matched(next,row,side,averaged,context) {
     const list = row.querySelector('.betslip-bet__runner-details');
     if (!list) return;
     const cells = [...list.querySelectorAll(':scope > .betslip-bet__runner-detail')];
+    if(context.isEW){
+      // Inspected matched EW row exposes exactly original odds and EW stake.
+      if(cells.length!==2)return;
+      const odds=math.readPrice(cells[0].textContent),stake=math.readMoney(cells[1].textContent);
+      if(odds===null||!stake||stake.amount<=0)return;
+      annotate(next,cells[0],ATTR,labelFor(odds,side,true));
+      if(context.terms){
+        const gross=ew.gross(odds,stake.amount,context.terms.fraction,side);
+        const net=ew.net(gross,options.commission);
+        // Per-position estimate, not combined market settlement.
+        annotate(next,row,EW_PNL,ewSummary(net,stake.currency,averaged?'NET AVG':'NET'));
+      }
+      return;
+    }
     if (cells.length < 3) return;
     const odds = math.readPrice(cells[0].textContent);
     const stake = math.readMoney(cells[1].textContent);
@@ -185,18 +247,31 @@
   function render() {
     const next = new Map();
     const activeInline = new Set();
+    const context=options.enabled&&(options.showBetslip||options.showRunnerPnl)?marketEW():{isEW:false,terms:null};
     if (options.enabled && options.showBetslip) {
-      for (const panel of document.querySelectorAll(INLINE)) inlineOrder(next,activeInline,panel);
+      if(!context.isEW)for (const panel of document.querySelectorAll(INLINE)) inlineOrder(next,activeInline,panel);
       const averaged = averageOddsEnabled();
       for (const row of document.querySelectorAll(ROW)) {
         const side = getSide(row);
         if (!side) continue;
-        if (row.matches('betslip-editable-bet')) editable(next,row,side);
-        else matched(next,row,side,averaged);
+        if (row.matches('betslip-editable-bet')) editable(next,row,side,context);
+        else matched(next,row,side,averaged,context);
       }
     }
     // This is deliberately opt-in; Betfair may already show commission-net P&L.
-    if (options.enabled && options.showRunnerPnl) {
+    if (options.enabled && options.showRunnerPnl && context.isEW && context.terms) {
+      // Betfair renders the three scenarios in order. Use its gross scenario
+      // values (the user must enable gross P&L explicitly). Never add a
+      // standalone position to an already aggregated runner value.
+      for(const type of ['actual','potential']){
+        for(const panel of document.querySelectorAll('runner-pnl[type="'+type+'"] .'+type+'-pnl')){
+          const values=[...panel.querySelectorAll('.pnl-value')].map(n=>math.readMoney(n.textContent));
+          if(values.length!==3||values.some(v=>!v||v.currency!==values[0].currency))continue;
+          const net=ew.net({win:values[0].amount,place:values[1].amount,unplaced:values[2].amount},options.commission);
+          annotate(next,panel,EW_PNL,ewSummary(net,values[0].currency,type==='actual'?'NET':'NET IF MATCHED'));
+        }
+      }
+    } else if (options.enabled && options.showRunnerPnl && !context.isEW) {
       for (const el of document.querySelectorAll('runner-pnl[type="actual"] .actual-pnl .pnl-value.positive')) {
         const gross = math.readMoney(el.textContent);
         if (!gross || gross.amount <= 0) continue;

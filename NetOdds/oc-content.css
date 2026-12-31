@@ -1,0 +1,42 @@
+/* No duplicate exchange prices: show source note directly below the heading. */
+table.eventTable [data-netodds-oc-exchange-note]::after {
+  content: attr(data-netodds-oc-exchange-note);
+  display:block;
+  color:#087a55;
+  font:600 9px/11px system-ui,sans-serif;
+  text-align:center;
+  white-space:normal;
+  pointer-events:none;
+}
+table.eventTable .netodds-oc-row td {
+  box-sizing:border-box;
+  padding:3px 0!important;
+  height:23px!important;
+  color:#28443b;
+  background:#edf5f1;
+  border-top:1px solid #cfe0d8;
+  font:600 9px/12px system-ui,sans-serif!important;
+  letter-spacing:-.3px;
+  text-align:center;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+  overflow:hidden;
+}
+table.eventTable .netodds-oc-row .netodds-oc-label {
+  text-align:right;
+  padding-right:8px!important;
+  font-size:11px!important;
+  letter-spacing:0;
+}
+table.eventTable .netodds-oc-row .netodds-oc-exchange {
+  color:#087a55;
+  background:#dff3e8;
+}
+table.eventTable .netodds-oc-row .netodds-oc-gap {background:transparent;border:0}
+table.eventTable .netodds-oc-legend td {
+  padding:5px 8px!important;
+  color:#426359;
+  font:11px/15px system-ui,sans-serif!important;
+  text-align:left;
+  background:#f3f8f5;
+}

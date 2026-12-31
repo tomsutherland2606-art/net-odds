@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Net Odds \u2013 Exchange Commission Calculator",
+  "name": "Net Odds \u2013 Exchange Fee Calculator",
   "short_name": "Net Odds",
-  "version": "1.0.2",
-  "description": "Shows estimated commission-adjusted odds alongside displayed Betfair Exchange prices. Local calculations only.",
+  "version": "1.0.3",
+  "description": "Display-only Betfair commission estimates and Oddschecker racing book percentages.",
   "permissions": [
     "storage"
   ],
@@ -25,11 +25,25 @@
       ],
       "js": [
         "odds.js",
+        "ew-math.js",
         "content.js",
         "betslip.js"
       ],
       "css": [
         "content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.oddschecker.com/horse-racing/*"
+      ],
+      "js": [
+        "oc-math.js",
+        "oc-content.js"
+      ],
+      "css": [
+        "oc-content.css"
       ],
       "run_at": "document_idle"
     }
@@ -39,5 +53,6 @@
     "32": "icons/icon-32.png",
     "48": "icons/icon-48.png",
     "128": "icons/icon-128.png"
-  }
+  },
+  "version_name": "1.0.3"
 }

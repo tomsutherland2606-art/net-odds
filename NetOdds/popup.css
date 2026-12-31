@@ -4,3 +4,10 @@
 /* Keep new controls and examples compact in the Chrome popup. */
 main{padding:14px}header{margin-bottom:10px}.toggle{padding:7px 0}.field{margin-top:7px}.presets{margin-bottom:8px}.mode{margin-bottom:6px}.mode-switch span{padding:6px 2px}
 .example{display:grid;grid-template-columns:1fr 1fr;gap:5px}.example p{grid-column:1/-1;margin-bottom:0}.example .quote{padding:5px 6px;margin:0;flex-direction:column;align-items:center}.example .quote span{font-size:11px}.mode-note{margin-top:4px}#status{min-height:14px;margin:3px 0}footer{font-size:10px}
+[hidden]{display:none!important}
+select,#quantity,#example-input{display:block;width:100%;box-sizing:border-box;border:1px solid #cbdcd3;background:#fff;color:#162b28;border-radius:7px;padding:7px;font:inherit;margin:3px 0 8px}
+.notice{font-size:11px;line-height:1.4;padding:8px;margin:9px 0;background:#fff3d5;border-radius:7px;color:#77571c}
+.multi-preview{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#e1f1e8;border-radius:8px;padding:10px 12px;margin:7px 0}
+.multi-preview strong{font-size:21px;color:#185b46;font-variant-numeric:tabular-nums}
+#fee-detail{width:100%;font-size:11px;color:#45665c}
+#exchange{font-weight:600}

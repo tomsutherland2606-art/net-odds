@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3 — 2026-12-31
+- Adds Oddschecker racing Winner and Top 2–20 Finish book percentages, overround and theoretical margin, with each-way place book metrics for Winner markets.
+- Adds Betfair each-way editable slip, matched-bet and optional runner net P&L estimates, retaining original figures and removing redundant unplaced losses from compact summaries.
+- Updates the site selector and retains existing win-market and commission settings. No other site integrations are enabled.
+- The two sites' racing enhancements are beta; all automated tests pass and the developer confirmed the live Betfair matched and runner display.
+
 ## 1.0.2 — 2026-12-30
 - Always label lay net winnings as NET WIN in supported editable, matched and inline bet displays, even when optional text labels are disabled.
 - Distinguishes net winnings from the original liability, which remains unchanged.

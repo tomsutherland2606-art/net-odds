@@ -1,47 +1,33 @@
-# Net Odds · 1.0.2
+# Net Odds · 1.0.3
 
-Net Odds is an independent, local-only desktop Chrome extension that displays estimated commission-adjusted decimal odds beside the original prices on supported Betfair Exchange market pages. It does not place, amend, cancel or automate bets, and it is not affiliated with Betfair.
+Independent desktop Chrome extension for **Betfair Exchange** and **Oddschecker** only. All calculations run locally. It does not place, amend or cancel bets, contact APIs, transmit betting information, poll prices, or modify original odds/stakes.
 
-## Development installation
+## Install / update
+1. Extract the ZIP.
+2. Open `chrome://extensions` on desktop Chrome and enable Developer mode.
+3. Use **Load unpacked** and select the `NetOdds` folder containing manifest.json. To update an unpacked installation, replace its files and click Reload, then refresh the website.
+4. Choose Betfair or Oddschecker in the popup. Enable the Oddschecker overlay for authorised testing. The unpacked extension is not reviewed or distributed through the Chrome Web Store. Keep only one version enabled at a time.
 
-Only install unpacked extensions from code you trust and have reviewed. Chrome describes this as a development workflow; Net Odds is not distributed or reviewed through the Chrome Web Store.
+## Betfair
+- The cash-out display is left alone; unsupported sports overview pages and unfamiliar layouts are skipped.
+- Original exchange odds remain visible beside estimates of effective isolated back or lay prices after commission. The mode switch is for hypothetical orders; bet slip/matched rows follow their actual side.
+- Existing win-only grid, inline order and bet slip handling is retained.
+- Each-way (EW) bets: in the standard editable slip, estimates for **If Win**, **If Placed**, and **If Unplaced** are added only when the displayed gross settlement values agree with the entered odds, EW stake, and visible terms. EW stakes are per leg.
+- Matched EW rows with visible odds and stake receive an effective price label and an isolated win/place estimate (unplaced is shown only when positive, e.g. for a lay); rounded average odds can introduce rounding differences.
+- Optional runner P&L supports both actual and potential EW scenarios. It remains off by default: enable only if Betfair's runner figures are gross. Positive displayed outcomes are adjusted, losses are unchanged. The compact summary omits non-positive unplaced values and uses NET labels without EST. The runner estimate is not a model of every possible multi-runner finishing combination.
+- EW price labels reflect the effective win odds (back) or equivalent lay price, not a separate place quote; the settlement estimates are more informative. EW inline order layouts not shown in the reference screenshots are not supported for monetary estimates.
+- Commission on actual exchange net market winnings can differ from isolated bet estimates when multiple positions exist. Confirm your own rate. Figures are not guaranteed payouts.
 
-1. Extract the release archive, or clone/download the repository.
-2. Open `chrome://extensions` in desktop Chrome.
-3. Enable Developer mode and choose Load unpacked.
-4. Select the `NetOdds` directory containing `manifest.json`.
-5. Open the extension settings, set your actual commission rate and refresh a supported Exchange market.
+## Oddschecker
+- Winner and Top 2 through Top 20 Finish racing markets.
+- Win/Top-N book, overround, theoretical margin; normalised each-way place book on Winner markets only.
+- Top-N books sum the implied decimal probabilities and divide by N, making 100% the fair baseline. Overround is book minus 100; theoretical margin is 100 × (1 − 100/book).
+- Oddschecker normally displays net exchange prices; the exchange heading says so, and duplicate price labels are removed. If you have turned off its own commission settings, you can select Gross in the popup and enter your own rates to adjust the **book metrics** (original displayed prices are never changed).
+- Incomplete fixed prices, or an unverified active runner count, produce a dash. Unsupported layouts/markets are skipped.
 
-Keep the original extension directory to update locally; replace its files with the next trusted version, then reload the extension and the Exchange page. Updates are manual.
+See [ODDSCHECKER.md](ODDSCHECKER.md) for definitions and [CHANGELOG.md](CHANGELOG.md) for changes. No direct Smarkets, Matchbook, Kalshi, Polymarket or other site integrations are included. The Matchbook column on Oddschecker is still treated as an exchange column.
 
-## What it displays
+## Testing and scope
+Verified live Winner structure and arithmetic from the previous Oddschecker beta; Top 2 DOM structure and Betfair EW slip/matched DOM structure from user screenshots. Automated tests cover Top 2–20 arithmetic, simulated DOM updates and cleanup, EW back/lay math, and bet slip/runner DOM models. The developer confirmed the EW back matched-bet and runner summaries on a live Betfair market. Oddschecker Top 3–20 layouts, EW lay and multiple matched positions still need broader live validation. Treat the racing features as beta.
 
-- Original prices and liquidity stay visible beside a highlighted net price.
-- The market order-mode toggle applies across all displayed quotes; a hypothetical resting order may never match.
-- The bet slip and supported inline secondary-market order panels use the actual side of the bet, independent of the market toggle. Inline estimates are displayed in a two-column row beneath the odds and stake fields where the layout permits, with a panel-level fallback for unfamiliar layouts. Inline monetary estimates appear only when the displayed gross profit or liability agrees with the entered stake and odds.
-- Labels can be hidden for a compact view. Lay net winnings always retain the NET WIN label, to distinguish them from the original liability. The liability itself is not changed. Adjusted odds use up to two decimals.
-- The preset rates are 2%, 6% and 9%; other rates are configurable. Confirm your personal rate.
-- Optional net runner profit assumes Betfair displays gross figures. It is OFF by default.
-- The cash-out display is deliberately left alone.
-- Sports overview pages and unrecognised layouts are not supported.
-
-## Calculations
-
-Let O be decimal odds and c be the commission fraction.
-
-- Back equivalent: 1 + (O − 1)(1 − c)
-- Lay equivalent: 1 + (O − 1)/(1 − c)
-
-These are isolated-bet estimates, not exchange prices or guarantees. Actual commission is charged on net market winnings, which can differ from isolated-bet estimates when multiple positions exist. The displayed net odds are not order prices on the exchange tick ladder. Confirm that original figures are gross before using net estimates.
-
-## Privacy and limitations
-
-See [PRIVACY.md](PRIVACY.md). No account credentials, APIs, analytics, remote code or network requests are used by the extension. Preferences are saved locally in Chrome.
-
-Tested on individual Betfair market screens, including inline back-order display. Matched lay orders and additional layouts require broader live validation. This release is provided as-is without guarantees. If the extension changes or obscures any original figure, turn it off.
-
-Betfair's terms and applicable distribution rules must be observed. Public distribution is not confirmation of permission from Betfair or Google. Users must comply with their applicable age and gambling laws.
-
-## Version history
-
-See [CHANGELOG.md](CHANGELOG.md).
+Use only for authorised purposes. Review applicable website terms before public distribution; permission from any site operator has not been established. No affiliation with Betfair or Oddschecker.
